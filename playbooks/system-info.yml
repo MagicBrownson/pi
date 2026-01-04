@@ -1,0 +1,15 @@
+---
+- name: Gather system information from Raspberry Pi
+  hosts: raspberry_pi
+  gather_facts: yes
+  tasks:
+    - name: Display system information
+      ansible.builtin.debug:
+        msg:
+          - "Hostname: {{ ansible_hostname }}"
+          - "OS: {{ ansible_distribution }} {{ ansible_distribution_version }}"
+          - "Architecture: {{ ansible_architecture }}"
+          - "Kernel: {{ ansible_kernel }}"
+          - "Memory: {{ ansible_memtotal_mb }}MB"
+          - "CPU: {{ ansible_processor_vcpus }} cores"
+

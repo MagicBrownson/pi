@@ -1,0 +1,8 @@
+---
+- name: Test connection to Raspberry Pi
+  hosts: raspberry_pi
+  gather_facts: no
+  tasks:
+    - name: Ping test
+      ansible.builtin.ping:
+
